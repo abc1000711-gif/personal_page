@@ -15,25 +15,25 @@
       --foam: #d8f5f2;
       --sand: #f4dfb5;
       --text: #efffff;
-      --muted: #b8d9df;
-      --glass: rgba(5, 48, 68, .62);
-      --line: rgba(205, 245, 245, .22);
+      --muted: #c1e0e5;
+      --glass: rgba(5, 48, 68, .68);
+      --line: rgba(205, 245, 245, .24);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0; color: var(--text); line-height: 1.8;
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background:
-        radial-gradient(ellipse at 80% 8%, rgba(48, 180, 190, .32), transparent 34%),
-        radial-gradient(ellipse at 10% 48%, rgba(17, 119, 151, .34), transparent 38%),
-        linear-gradient(155deg, #031e34 0%, #06435c 48%, #08788a 100%);
+      background: linear-gradient(155deg, rgba(3,30,52,.72), rgba(6,67,92,.64) 48%, rgba(8,120,138,.72));
       background-attachment: fixed;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .13;
-      background-image: radial-gradient(circle, #d9ffff 1px, transparent 1.5px);
-      background-size: 38px 38px;
+    #ocean-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -1; display: block; pointer-events: none;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(2,25,43,.22), rgba(2,35,51,.48) 58%, rgba(2,39,51,.68));
     }
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(1080px, calc(100% - 48px)); margin: auto; position: relative; }
@@ -43,12 +43,13 @@
     nav a:hover { color: white; }
     .hero { min-height: 620px; display: flex; flex-direction: column; justify-content: center; padding: 90px 0 110px; }
     .eyebrow { color: var(--sand); font-size: 12px; letter-spacing: .3em; }
-    h1 { margin: 18px 0 12px; font-size: clamp(58px, 10vw, 112px); line-height: 1.18; letter-spacing: .08em; font-weight: 900; text-shadow: 0 8px 35px rgba(0,0,0,.2); }
+    h1 { margin: 18px 0 12px; font-size: clamp(58px, 10vw, 112px); line-height: 1.18; letter-spacing: .08em; font-weight: 900; text-shadow: 0 8px 35px rgba(0,0,0,.3); }
     h1 span { color: var(--sand); }
     .intro { max-width: 590px; color: var(--muted); font-size: 16px; margin: 16px 0 30px; }
     .pill { display: inline-block; border: 1px solid rgba(244,223,181,.8); color: var(--sand); border-radius: 999px; padding: 9px 22px; font-size: 13px; letter-spacing: .08em; transition: .2s; }
     .pill:hover { background: var(--sand); color: var(--deep); }
-    .wave { position: absolute; right: 4%; top: 25%; width: min(34vw, 330px); aspect-ratio: 1; border: 1px solid rgba(216,245,242,.2); border-radius: 50%; box-shadow: 0 0 0 25px rgba(216,245,242,.035), 0 0 0 55px rgba(216,245,242,.025); display: grid; place-items: center; color: rgba(216,245,242,.75); font-size: 92px; }
+    .wave { position: absolute; right: 4%; top: 25%; width: min(34vw, 330px); aspect-ratio: 1; border: 1px solid rgba(216,245,242,.2); border-radius: 50%; box-shadow: 0 0 0 25px rgba(216,245,242,.035), 0 0 0 55px rgba(216,245,242,.025); display: grid; place-items: center; color: rgba(216,245,242,.75); font-size: 92px; animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-14px) rotate(5deg); } }
     section { padding: 76px 0; border-top: 1px solid var(--line); }
     .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
     .section-no { color: var(--sand); font-size: 12px; letter-spacing: .15em; }
@@ -58,7 +59,7 @@
     .about-copy { color: var(--muted); max-width: 560px; margin: 0; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .card { min-height: 205px; padding: 25px; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(10px); transition: transform .2s, background .2s; }
-    .card:hover { transform: translateY(-6px); background: rgba(9, 91, 113, .8); }
+    .card:hover { transform: translateY(-6px); background: rgba(9, 91, 113, .84); }
     .card .num { color: var(--sand); font-size: 12px; letter-spacing: .12em; }
     .card h3 { font-size: 21px; margin: 22px 0 6px; }
     .card p { color: var(--muted); font-size: 13px; margin: 0; }
@@ -78,9 +79,23 @@
       .skill { align-items: flex-start; flex-direction: column; gap: 3px; }
       footer { gap: 12px; flex-direction: column; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wave { animation: none; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
+  <canvas id="ocean-canvas" aria-hidden="true"></canvas>
+
   <header class="wrap">
     <a class="brand" href="#top">YU CHEN · OCEAN</a>
     <nav aria-label="主要導覽">
@@ -124,5 +139,178 @@
   </main>
 
   <footer class="wrap"><span>© 2026 才宇辰</span><span>DEEP BLUE · KEEP EXPLORING.</span></footer>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    const canvas = document.querySelector("#ocean-canvas");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    try {
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: window.devicePixelRatio < 2,
+        alpha: true,
+        powerPreference: "low-power"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x075574);
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 180);
+      camera.position.set(0, 13, 21);
+      camera.lookAt(0, 0, 0);
+
+      const waterUniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(100, 100) },
+        uSun: { value: new THREE.Vector3(-0.42, 0.86, 0.28).normalize() }
+      };
+
+      const waterGeometry = new THREE.PlaneGeometry(100, 100, 180, 180);
+      waterGeometry.rotateX(-Math.PI / 2);
+      const waterMaterial = new THREE.ShaderMaterial({
+        uniforms: waterUniforms,
+        vertexShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec3 vWorld;
+          varying float vWave;
+          varying vec3 vNormal;
+          void main() {
+            vec3 p = position;
+            float t = uTime;
+            float waveA = sin(p.x * 0.22 + t * 0.75) * 0.34;
+            float waveB = cos(p.z * 0.27 - t * 0.62) * 0.22;
+            float waveC = sin((p.x + p.z) * 0.16 + t * 0.48) * 0.18;
+            float wave = waveA + waveB + waveC;
+
+            float mouseDistance = distance(p.xz, uMouse);
+            float ripple = exp(-mouseDistance * 0.12) * sin(mouseDistance * 2.1 - t * 3.2) * 0.22;
+            p.y += wave + ripple;
+
+            float dx = 0.075 * cos(p.x * 0.22 + t * 0.75)
+                     + 0.029 * cos((p.x + p.z) * 0.16 + t * 0.48);
+            float dz = -0.059 * sin(p.z * 0.27 - t * 0.62)
+                     + 0.029 * cos((p.x + p.z) * 0.16 + t * 0.48);
+            vNormal = normalize(vec3(-dx, 1.0, -dz));
+            vec4 worldPosition = modelMatrix * vec4(p, 1.0);
+            vWorld = worldPosition.xyz;
+            vWave = wave + ripple;
+            gl_Position = projectionMatrix * viewMatrix * worldPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec3 uSun;
+          varying vec3 vWorld;
+          varying float vWave;
+          varying vec3 vNormal;
+          void main() {
+            vec3 deep = vec3(0.015, 0.20, 0.30);
+            vec3 shallow = vec3(0.025, 0.48, 0.57);
+            float heightMix = smoothstep(-0.55, 0.7, vWave);
+            vec3 water = mix(deep, shallow, heightMix);
+
+            vec3 viewDir = normalize(cameraPosition - vWorld);
+            float fresnel = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 2.2);
+            vec3 halfDir = normalize(uSun + viewDir);
+            float specular = pow(max(dot(normalize(vNormal), halfDir), 0.0), 90.0);
+            float sunPath = exp(-pow((vWorld.x + vWorld.z * 0.18 + 5.0) * 0.075, 2.0));
+            float shimmer = 0.5 + 0.5 * sin(vWorld.x * 1.8 + vWorld.z * 1.25 + uTime * 2.0);
+            float sunGlitter = specular * sunPath * (0.45 + shimmer * 0.9);
+
+            float caustic = pow(max(0.0, sin(vWorld.x * 1.1 + sin(vWorld.z * 0.8 + uTime) * 2.0 + uTime * 0.7)), 10.0);
+            water += vec3(0.18, 0.32, 0.30) * caustic * 0.10;
+            water += vec3(0.55, 0.82, 0.88) * fresnel * 0.34;
+            water += vec3(1.0, 0.88, 0.62) * sunGlitter * 0.95;
+
+            float distanceFade = smoothstep(75.0, 8.0, length(vWorld.xz));
+            gl_FragColor = vec4(water, 0.78 * distanceFade + 0.16);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+        transparent: true,
+        side: THREE.DoubleSide
+      });
+      const water = new THREE.Mesh(waterGeometry, waterMaterial);
+      water.position.y = -1.8;
+      scene.add(water);
+
+      // Floating underwater particles add depth without distracting from the text.
+      const particleCount = window.innerWidth < 700 ? 240 : 520;
+      const particlePositions = new Float32Array(particleCount * 3);
+      const particleSpeeds = new Float32Array(particleCount);
+      for (let i = 0; i < particleCount; i++) {
+        particlePositions[i * 3] = (Math.random() - 0.5) * 65;
+        particlePositions[i * 3 + 1] = -1 + Math.random() * 15;
+        particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 55;
+        particleSpeeds[i] = 0.25 + Math.random() * 0.55;
+      }
+      const particleGeometry = new THREE.BufferGeometry();
+      particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+      const particles = new THREE.Points(
+        particleGeometry,
+        new THREE.PointsMaterial({ color: 0xb9f5f0, size: 0.095, transparent: true, opacity: 0.58, sizeAttenuation: true })
+      );
+      scene.add(particles);
+
+      const pointer = new THREE.Vector2(100, 100);
+      const raycaster = new THREE.Raycaster();
+      const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1.8);
+      const hit = new THREE.Vector3();
+      let targetMouse = new THREE.Vector2(100, 100);
+
+      window.addEventListener("pointermove", (event) => {
+        pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.ray.intersectPlane(waterPlane, hit)) {
+          targetMouse.set(hit.x, hit.z);
+        }
+      }, { passive: true });
+
+      const clock = new THREE.Clock();
+      let frameId = 0;
+      function animate() {
+        frameId = requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+        waterUniforms.uTime.value = reducedMotion ? 0 : elapsed;
+        waterUniforms.uMouse.value.lerp(targetMouse, 0.045);
+
+        const positions = particleGeometry.attributes.position.array;
+        if (!reducedMotion) {
+          for (let i = 0; i < particleCount; i++) {
+            positions[i * 3 + 1] += particleSpeeds[i] * 0.012;
+            if (positions[i * 3 + 1] > 15) positions[i * 3 + 1] = -1;
+          }
+          particleGeometry.attributes.position.needsUpdate = true;
+          particles.rotation.y = Math.sin(elapsed * 0.08) * 0.035;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+      }, { passive: true });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelAnimationFrame(frameId);
+        else if (!reducedMotion) animate();
+        else renderer.render(scene, camera);
+      });
+    } catch (error) {
+      console.warn("Three.js ocean background unavailable; CSS ocean background remains active.", error);
+    }
+  </script>
 </body>
 </html>
