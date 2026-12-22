@@ -58,14 +58,19 @@
     .about-mark { font-size: clamp(46px, 8vw, 82px); line-height: 1.25; font-weight: 900; letter-spacing: .08em; color: var(--foam); }
     .about-copy { color: var(--muted); max-width: 560px; margin: 0; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { min-height: 205px; padding: 25px; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(10px); transition: transform .2s, background .2s; }
-    .card:hover { transform: translateY(-6px); background: rgba(9, 91, 113, .84); }
+    .card { min-height: 0; padding: 0; overflow: hidden; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(10px); transition: transform .2s, background .2s; }
+    .card:hover, .skill-card:hover { transform: translateY(-6px); background: rgba(9, 91, 113, .84); }
+    .card-image { display: block; width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid var(--line); }
+    .card-content { padding: 20px 22px 24px; }
     .card .num { color: var(--sand); font-size: 12px; letter-spacing: .12em; }
-    .card h3 { font-size: 21px; margin: 22px 0 6px; }
+    .card h3 { font-size: 21px; margin: 10px 0 6px; }
     .card p { color: var(--muted); font-size: 13px; margin: 0; }
-    .skill { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .skill strong { font-size: 20px; letter-spacing: .08em; }
-    .skill span { color: var(--muted); font-size: 13px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); backdrop-filter: blur(10px); transition: transform .2s, background .2s; }
+    .skill-image { display: block; width: 100%; height: 210px; object-fit: cover; border-bottom: 1px solid var(--line); }
+    .skill-copy { padding: 18px 22px 22px; }
+    .skill-card strong { display: block; font-size: 20px; letter-spacing: .08em; }
+    .skill-card span { color: var(--muted); font-size: 13px; }
     footer { padding: 30px 0 42px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
     @media (max-width: 700px) {
       .wrap { width: min(100% - 36px, 560px); }
@@ -74,9 +79,10 @@
       .wave { right: 3%; top: 12%; width: 125px; font-size: 38px; opacity: .55; }
       .about { grid-template-columns: 1fr; gap: 20px; }
       .cards { grid-template-columns: 1fr; }
-      .card { min-height: 155px; }
+      .card-image { height: 190px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-image { height: 190px; }
       section { padding: 58px 0; }
-      .skill { align-items: flex-start; flex-direction: column; gap: 3px; }
       footer { gap: 12px; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -125,16 +131,33 @@
     <section id="hobbies">
       <div class="section-head"><span class="section-no">02 / INTERESTS</span><h2>我的興趣</h2></div>
       <div class="cards">
-        <article class="card"><div class="num">01 — GAME</div><h3>🎮 打遊戲</h3><p>享受挑戰、策略與遊戲帶來的樂趣，在不同世界冒險。</p></article>
-        <article class="card"><div class="num">02 — SPORTS</div><h3>🏀 打球</h3><p>活動身體、享受運動，也享受和夥伴一起合作的時光。</p></article>
-        <article class="card"><div class="num">03 — READING</div><h3>📖 看小說</h3><p>透過文字探索不同世界，感受每一段故事的魅力。</p></article>
+        <article class="card">
+          <img class="card-image" src="https://xoticpc.com/cdn/shop/articles/db1b38c4-d1b6-4fc6-b40d-ce196132cd27.webp?v=1775167017" alt="藍紫色燈光的電競遊戲桌與電腦設備" loading="lazy">
+          <div class="card-content"><div class="num">01 — GAME</div><h3>🎮 打遊戲</h3><p>享受挑戰、策略與遊戲帶來的樂趣，在不同世界冒險。</p></div>
+        </article>
+        <article class="card">
+          <img class="card-image" src="https://s3.eu-central-1.amazonaws.com/cdn.barcin.com/sportmen/2022/11/pexels-mi%CC%81dia-974502-1080x720.jpg" alt="籃球員在球場上練習運球" loading="lazy">
+          <div class="card-content"><div class="num">02 — SPORTS</div><h3>🏀 打球</h3><p>活動身體、享受運動，也享受和夥伴一起合作的時光。</p></div>
+        </article>
+        <article class="card">
+          <img class="card-image" src="https://images.unsplash.com/photo-1630343710506-89f8b9f21d31?fit=fillmax&fm=jpg&ixid=M3wzNTY3MHwwfDF8YWxsfHx8fHx8fHx8MTY5MzY5MjYyM3w&ixlib=rb-4.0.3&q=75" alt="舒適氛圍中閱讀一本小說" loading="lazy">
+          <div class="card-content"><div class="num">03 — READING</div><h3>📖 看小說</h3><p>透過文字探索不同世界，感受每一段故事的魅力。</p></div>
+        </article>
       </div>
     </section>
 
     <section id="skills">
       <div class="section-head"><span class="section-no">03 / STRENGTHS</span><h2>我的專長</h2></div>
-      <div class="skill"><strong>讀書・持續學習</strong><span>保持好奇，認真累積知識</span></div>
-      <div class="skill"><strong>專注・自我提升</strong><span>一步一步，朝目標持續前進</span></div>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <img class="skill-image" src="https://practicetestgeeks.com/teas/images/teas-best-teas-test-book-picks-for-teas-7-prep.webp" alt="在書桌前閱讀課本並做筆記" loading="lazy">
+          <div class="skill-copy"><strong>讀書・持續學習</strong><span>保持好奇，認真累積知識</span></div>
+        </article>
+        <article class="skill-card">
+          <img class="skill-image" src="https://mediaindonesia.gumlet.io/news/2025/04/25/1745559449_8f0f6b4b35d9c227e06e.jpg?dpr=2.6&w=376" alt="專心書寫筆記與整理課業" loading="lazy">
+          <div class="skill-copy"><strong>專注・自我提升</strong><span>一步一步，朝目標持續前進</span></div>
+        </article>
+      </div>
     </section>
   </main>
 
