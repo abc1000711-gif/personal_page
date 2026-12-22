@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="才宇辰的個人介紹頁，分享興趣與專長。">
+  <title>才宇辰｜個人介紹</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --panel:#111; --line:#292929; --muted:#a5a5a5; --white:#f5f5f5; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--white); font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height:1.7; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1080px, calc(100% - 48px)); margin:auto; }
+    header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { font-size:15px; font-weight:800; letter-spacing:.18em; }
+    nav { display:flex; gap:28px; color:#c5c5c5; font-size:13px; }
+    nav a:hover { color:#fff; }
+    .hero { min-height:590px; display:flex; flex-direction:column; justify-content:center; padding:90px 0 105px; }
+    .eyebrow { color:#aaa; font-size:12px; letter-spacing:.28em; text-transform:uppercase; }
+    h1 { margin:18px 0 12px; font-size:clamp(58px, 10vw, 112px); line-height:1.12; letter-spacing:.06em; font-weight:900; }
+    h1 span { color:transparent; -webkit-text-stroke:1px #f5f5f5; }
+    .intro { max-width:560px; color:#b5b5b5; font-size:16px; margin:16px 0 30px; }
+    .pill { display:inline-block; border:1px solid #777; border-radius:999px; padding:9px 20px; font-size:13px; letter-spacing:.08em; transition:.2s; }
+    .pill:hover { background:#f5f5f5; color:#080808; border-color:#f5f5f5; }
+    section { padding:76px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; align-items:baseline; gap:18px; margin-bottom:30px; }
+    .section-no { color:#777; font-size:12px; letter-spacing:.15em; }
+    h2 { margin:0; font-size:30px; letter-spacing:.12em; }
+    .about { display:grid; grid-template-columns:1fr 1.4fr; gap:50px; align-items:start; }
+    .about-mark { font-size:clamp(46px, 8vw, 82px); line-height:1.15; font-weight:900; letter-spacing:.08em; }
+    .about-copy { color:#b8b8b8; max-width:560px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .card { min-height:190px; padding:24px; background:var(--panel); border:1px solid var(--line); transition:transform .2s, border-color .2s; }
+    .card:hover { transform:translateY(-5px); border-color:#888; }
+    .card .num { color:#777; font-size:12px; }
+    .card h3 { font-size:21px; margin:22px 0 6px; }
+    .card p { color:#999; font-size:13px; margin:0; }
+    .skill { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--line); }
+    .skill strong { font-size:20px; letter-spacing:.08em; }
+    .skill span { color:#999; font-size:13px; }
+    footer { padding:30px 0 42px; display:flex; justify-content:space-between; color:#777; font-size:12px; letter-spacing:.08em; }
+    @media (max-width:700px) {
+      .wrap { width:min(100% - 36px, 560px); }
+      nav { gap:14px; font-size:12px; }
+      .hero { min-height:520px; padding:75px 0; }
+      .about { grid-template-columns:1fr; gap:20px; }
+      .cards { grid-template-columns:1fr; }
+      .card { min-height:150px; }
+      section { padding:58px 0; }
+      footer { gap:12px; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top">YU CHEN.</a>
+    <nav aria-label="主要導覽">
+      <a href="#about">關於我</a>
+      <a href="#hobbies">興趣</a>
+      <a href="#skills">專長</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div class="eyebrow">WELCOME TO MY PAGE · 2026</div>
+      <h1>才宇辰<span>.</span></h1>
+      <p class="intro">嗨！我是才宇辰。這裡是我的個人介紹頁，記錄我的日常興趣、喜歡的事物，以及持續努力的方向。</p>
+      <div><a class="pill" href="#about">認識我　↓</a></div>
+    </div>
+
+    <section id="about">
+      <div class="section-head"><span class="section-no">01 / PROFILE</span><h2>關於我</h2></div>
+      <div class="about">
+        <div class="about-mark">簡單<br>做自己。</div>
+        <p class="about-copy">我是才宇辰，喜歡在生活中探索不同的樂趣。閒暇時會打遊戲、和朋友打球，也喜歡沉浸在小說的故事世界裡。面對學習，我相信持續累積與認真投入，能讓自己每天都進步一點。</p>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <div class="section-head"><span class="section-no">02 / INTERESTS</span><h2>我的興趣</h2></div>
+      <div class="cards">
+        <article class="card"><div class="num">01 — PLAY</div><h3>打遊戲</h3><p>享受挑戰、策略與遊戲帶來的樂趣。</p></article>
+        <article class="card"><div class="num">02 — SPORTS</div><h3>打球</h3><p>活動身體、享受運動，也享受團隊合作。</p></article>
+        <article class="card"><div class="num">03 — READ</div><h3>看小說</h3><p>透過文字探索不同世界，感受故事的魅力。</p></article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><span class="section-no">03 / STRENGTHS</span><h2>我的專長</h2></div>
+      <div class="skill"><strong>讀書・持續學習</strong><span>保持好奇，認真累積</span></div>
+      <div class="skill"><strong>專注・自我提升</strong><span>一步一步，持續進步</span></div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© 2026 才宇辰</span><span>BLACK / WHITE — KEEP IT SIMPLE.</span></footer>
+</body>
+</html>
