@@ -4,56 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#062f43">
-  <title>真實海洋風格預覽｜才宇辰</title>
+  <title>才宇辰｜海洋風格個人介紹</title>
   <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; min-height: 100vh; color: #f2ffff;
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: #062f43;
-    }
-    /* Photo-only concept preview: no generated waves, shaders, filters that imitate water, or animated canvas. */
-    .ocean {
-      min-height: 100vh; position: relative; isolation: isolate;
-      background-image:
-        linear-gradient(180deg, rgba(2,24,39,.25), rgba(2,30,45,.42) 48%, rgba(2,24,39,.78)),
+    :root { --ink:#f4fbfc; --muted:#d4e7eb; --gold:#f2d9a6; --glass:rgba(3,29,44,.62); --line:rgba(231,248,250,.23); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; background:#062f43; }
+    /* Real ocean photograph only. No canvas, shader, generated waves or water animation. */
+    .page {
+      min-height:100vh;
+      background-image:linear-gradient(180deg,rgba(2,20,34,.38),rgba(2,28,43,.58) 48%,rgba(2,20,34,.9)),
         url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2400&q=90");
-      background-position: center; background-size: cover; background-attachment: fixed;
+      background-size:cover; background-position:center; background-attachment:fixed;
     }
-    .wrap { width: min(1080px, calc(100% - 44px)); margin: auto; }
-    header { height: 78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(230,250,255,.25); }
-    .brand { color:#f4dfb5; font-weight:900; letter-spacing:.18em; font-size:14px; }
-    nav { display:flex; gap:24px; font-size:13px; color:#d5edf0; }
-    nav a { color:inherit; text-decoration:none; }
-    .hero { min-height:calc(100vh - 78px); display:flex; flex-direction:column; justify-content:center; padding:90px 0 120px; }
-    .eyebrow { color:#f4dfb5; letter-spacing:.28em; font-size:12px; }
-    h1 { font-size:clamp(58px, 10vw, 112px); line-height:1.15; margin:18px 0; letter-spacing:.08em; text-shadow:0 8px 30px #001a2c88; }
-    h1 span { color:#f4dfb5; }
-    p { max-width:570px; color:#e0f0f2; line-height:2; }
-    .tag { display:inline-block; margin-top:22px; border:1px solid #f4dfb5; color:#f4dfb5; padding:9px 20px; border-radius:99px; font-size:13px; }
-    .note { position:fixed; right:18px; bottom:18px; padding:10px 14px; border:1px solid #ffffff45; border-radius:12px; background:#042b40bb; color:#eafcff; font-size:12px; backdrop-filter:blur(8px); }
-    @media(max-width:600px) {
+    .wrap { width:min(1080px,calc(100% - 44px)); margin:auto; }
+    header { height:78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { color:var(--gold); font-weight:900; letter-spacing:.16em; font-size:14px; }
+    nav { display:flex; gap:25px; font-size:13px; }
+    nav a { color:var(--muted); text-decoration:none; }
+    nav a:hover { color:white; }
+    .hero { min-height:570px; display:flex; flex-direction:column; justify-content:center; padding:88px 0 105px; }
+    .eyebrow { color:var(--gold); letter-spacing:.25em; font-size:12px; }
+    h1 { font-size:clamp(54px,9vw,100px); line-height:1.12; margin:20px 0 14px; letter-spacing:.08em; text-shadow:0 8px 28px #001522aa; }
+    h1 span { color:var(--gold); }
+    .intro { max-width:610px; color:var(--muted); line-height:2; font-size:16px; margin:0; }
+    .section { padding:42px 0 76px; scroll-margin-top:20px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    h2 { margin:0; font-size:27px; letter-spacing:.08em; }
+    .sub { color:var(--gold); font-size:11px; letter-spacing:.2em; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { min-height:190px; padding:25px; border:1px solid var(--line); border-radius:18px; background:var(--glass); box-shadow:0 12px 35px #00152233; }
+    .number { color:var(--gold); font-size:12px; letter-spacing:.15em; }
+    h3 { margin:18px 0 8px; font-size:21px; }
+    .card p { margin:0; color:var(--muted); line-height:1.8; font-size:14px; }
+    .strength { max-width:680px; }
+    footer { border-top:1px solid var(--line); padding:24px 0 32px; color:#c3dce1; font-size:12px; }
+    @media(max-width:700px) {
       .wrap { width:calc(100% - 34px); }
       nav { gap:12px; font-size:12px; }
-      .hero { min-height:calc(100vh - 78px); padding:65px 0 90px; }
-      .ocean { background-attachment:scroll; }
+      .hero { min-height:500px; padding:70px 0 80px; }
+      .grid { grid-template-columns:1fr; }
+      .page { background-attachment:scroll; }
+      .section-head { align-items:start; flex-direction:column; }
     }
   </style>
 </head>
 <body>
-  <main class="ocean">
+  <main class="page" id="top">
     <header class="wrap">
       <div class="brand">YU CHEN · OCEAN</div>
-      <nav aria-label="預覽導覽"><a href="#top">首頁</a><a href="#style">風格</a></nav>
+      <nav aria-label="主要導覽"><a href="#about">關於我</a><a href="#hobbies">興趣</a><a href="#strength">我的優勢</a></nav>
     </header>
-    <section class="hero wrap" id="top">
-      <div class="eyebrow">REAL OCEAN · NATURAL LIGHT · NO CGI WAVES</div>
+
+    <section class="hero wrap" id="about">
+      <div class="eyebrow">A LITTLE INTRODUCTION · PERSONAL PAGE</div>
       <h1>才宇辰<span>。</span></h1>
-      <p>真實海面攝影風格：以自然海浪、海面光影與遠方海平線作為整頁主背景。不使用程式生成水流、3D 波浪或粒子動畫，讓照片本身呈現海洋質感。</p>
-      <div><span class="tag">真實海景照片背景預覽</span></div>
+      <p class="intro">你好！歡迎來到我的個人介紹頁。像海洋一樣，保持好奇、持續探索，在喜歡的事物中累積經驗，也一步一步成為更好的自己。</p>
     </section>
-    <div class="note">風格確認頁｜尚未替換正式首頁</div>
+
+    <section class="section wrap" id="hobbies">
+      <div class="section-head"><h2>我的興趣</h2><span class="sub">THINGS I ENJOY</span></div>
+      <div class="grid">
+        <article class="card"><div class="number">01 / PLAY</div><h3>打遊戲</h3><p>享受遊戲中的挑戰與樂趣，也喜歡和朋友一起遊玩。</p></article>
+        <article class="card"><div class="number">02 / SPORTS</div><h3>打球</h3><p>透過運動活動身體，在團隊合作與練習中累積經驗。</p></article>
+        <article class="card"><div class="number">03 / READ</div><h3>看小說</h3><p>喜歡閱讀不同故事，享受沉浸在文字與想像中的時間。</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="strength">
+      <div class="section-head"><h2>我的優勢</h2><span class="sub">MY STRENGTH</span></div>
+      <article class="card strength"><div class="number">FOCUS / LEARNING</div><h3>讀書</h3><p>我擅長讀書，能專心吸收新知識，並透過持續練習讓自己有所進步。</p></article>
+    </section>
+
+    <footer class="wrap">才宇辰｜個人介紹頁風格預覽</footer>
   </main>
 </body>
 </html>
