@@ -45,15 +45,15 @@
     nav { display: flex; gap: 28px; color: var(--muted); font-size: 13px; }
     nav a:hover { color: white; }
     .profile-avatar {
-      position: static; flex: 0 0 1em;
-      width: 1em; height: 1em; display: block; object-fit: cover;
+      position: static; flex: 0 0 1.35em;
+      width: 1.35em; height: 1.35em; display: block; object-fit: cover;
       object-position: center; border-radius: 50%;
-      border: 3px solid rgba(216,245,242,.9);
-      box-shadow: 0 0 0 5px rgba(216,245,242,.10), 0 8px 24px rgba(0,0,0,.35);
+      border: 4px solid rgba(216,245,242,.9);
+      box-shadow: 0 0 0 7px rgba(216,245,242,.10), 0 10px 28px rgba(0,0,0,.35);
     }
     .hero { position: relative; min-height: 620px; display: flex; flex-direction: column; justify-content: center; padding: 90px 0 110px; }
     .eyebrow { color: var(--sand); font-size: 12px; letter-spacing: .3em; }
-    h1 { display: flex; align-items: center; gap: 0; margin: 18px 0 12px; font-size: clamp(58px, 10vw, 112px); line-height: 1.18; letter-spacing: .08em; font-weight: 900; text-shadow: 0 8px 35px rgba(0,0,0,.3); }
+    h1 { display: flex; align-items: center; gap: .22em; margin: 18px 0 12px; font-size: clamp(58px, 10vw, 112px); line-height: 1.18; letter-spacing: .08em; font-weight: 900; text-shadow: 0 8px 35px rgba(0,0,0,.3); }
     h1 span { color: var(--sand); }
     .intro { max-width: 590px; color: var(--muted); font-size: 16px; margin: 16px 0 30px; }
     .pill { display: inline-block; border: 1px solid rgba(244,223,181,.8); color: var(--sand); border-radius: 999px; padding: 9px 22px; font-size: 13px; letter-spacing: .08em; transition: .2s; }
@@ -86,8 +86,8 @@
       .wrap { width: min(100% - 36px, 560px); }
       nav { gap: 14px; font-size: 12px; }
       .hero { min-height: 540px; padding: 75px 0; }
-      h1 { gap: 0; }
-      .profile-avatar { width: 1em; height: 1em; border-width: 2px; }
+      h1 { gap: .18em; }
+      .profile-avatar { width: 1.25em; height: 1.25em; flex-basis: 1.25em; border-width: 3px; }
       .wave { right: 3%; top: 24%; width: 125px; font-size: 38px; opacity: .55; }
       .about { grid-template-columns: 1fr; gap: 20px; }
       .cards { grid-template-columns: 1fr; }
@@ -122,7 +122,7 @@
     <div class="hero">
       <div class="wave" aria-hidden="true">〜</div>
       <div class="eyebrow">WELCOME TO MY OCEAN · 2026</div>
-      <h1>才宇辰<img class="profile-avatar" src="profile.jpg" alt="才宇辰的個人頭像" width="112" height="112" fetchpriority="high"></h1>
+      <h1><img class="profile-avatar" src="profile.jpg" alt="才宇辰的個人頭像" width="150" height="150" fetchpriority="high">才宇辰</h1>
       <p class="intro">嗨！我是才宇辰。歡迎來到我的海洋世界！在這裡分享我的興趣、日常，以及持續學習、探索新事物的自己。</p>
       <div><a class="pill" href="#about">探索我的世界　↓</a></div>
     </div>
